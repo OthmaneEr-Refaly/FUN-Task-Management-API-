@@ -11,9 +11,14 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.TasksController = void 0;
 const common_1 = require("@nestjs/common");
+const tasks_service_1 = require("./tasks.service");
 let TasksController = class TasksController {
+    tasksService;
+    constructor(tasksService) {
+        this.tasksService = tasksService;
+    }
     getAllTasks() {
-        return 'This action returns all tasks';
+        return this.tasksService.getAllTasks();
     }
 };
 exports.TasksController = TasksController;
@@ -24,6 +29,7 @@ __decorate([
     __metadata("design:returntype", String)
 ], TasksController.prototype, "getAllTasks", null);
 exports.TasksController = TasksController = __decorate([
-    (0, common_1.Controller)('tasks')
+    (0, common_1.Controller)('tasks'),
+    __metadata("design:paramtypes", [tasks_service_1.TasksService])
 ], TasksController);
 //# sourceMappingURL=tasks.controller.js.map
